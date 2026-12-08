@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit Post' if post else 'New Post' }}{% endblock %}
+{% block content %}
+  <h1>{{ 'Edit Post' if post else 'New Post' }}</h1>
+  <form method="post" class="card form">
+    <label for="title">Title</label>
+    <input id="title" name="title" type="text" value="{{ title }}" required>
+
+    <label for="body">Body</label>
+    <textarea id="body" name="body" rows="8" required>{{ body }}</textarea>
+
+    <div class="actions">
+      <button class="btn" type="submit">{{ 'Save changes' if post else 'Create post' }}</button>
+      <a class="link" href="{{ url_for('posts.index') }}">Cancel</a>
+    </div>
+  </form>
+{% endblock %}

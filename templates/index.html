@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}All Posts{% endblock %}
+{% block content %}
+  <h1>All Posts</h1>
+
+  {% if posts %}
+    <div class="grid">
+      {% for p in posts %}
+        <article class="card">
+          <h2><a href="{{ url_for('posts.show', post_id=p['id']) }}">{{ p['title'] }}</a></h2>
+          <p>{{ p['body'][:120] }}{% if p['body']|length > 120 %}...{% endif %}</p>
+          <div class="actions">
+            <a class="link" href="{{ url_for('posts.show', post_id=p['id']) }}">Read</a>
+            <a class="link" href="{{ url_for('posts.edit', post_id=p['id']) }}">Edit</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">No posts yet. Click "+ New Post" to add one.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ post['title'] }}{% endblock %}
+{% block content %}
+  <article class="card single">
+    <h1>{{ post['title'] }}</h1>
+    <p class="body">{{ post['body'] }}</p>
+    <div class="actions">
+      <a class="link" href="{{ url_for('posts.index') }}">&larr; Back</a>
+      <a class="btn small" href="{{ url_for('posts.edit', post_id=post['id']) }}">Edit</a>
+      <form method="post" action="{{ url_for('posts.delete', post_id=post['id']) }}"
+            onsubmit="return confirm('Delete this post?');">
+        <button class="btn small danger" type="submit">Delete</button>
+      </form>
+    </div>
+  </article>
+{% endblock %}
