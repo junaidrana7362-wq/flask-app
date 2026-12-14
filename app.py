@@ -6,7 +6,7 @@ app = Flask(__name__)
 app.secret_key = "change-this-secret-key"  # needed for flash messages
 app.register_blueprint(post_bp)
 
-post.init_db()
+post    .init_db()
 
 
 @app.route("/")
